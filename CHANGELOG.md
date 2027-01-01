@@ -2,6 +2,12 @@
 
 Decision and structure changes to the suite-level docs. Each app keeps its own `CHANGELOG.md`.
 
+## Unreleased
+
+### Improvements
+- Rewrote the vision in Tyr’s voice around human creativity, lasting access to work and free
+  creative tools. Audio and Notes share the focus, with Design and Cloud left open to experiment.
+
 ## 2026-11-15
 
 ### Improvements
