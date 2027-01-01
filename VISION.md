@@ -1,194 +1,161 @@
-# 🎨 Boojy Suite — Vision (2026 Refresh)
+# Boojy
 
-> **Tagline:** Creativity without limits.
-> **Mission:** Make creative tools that are free, friendly, and a joy to use — built for hobbyists, not professionals.
-> **Status as of:** 2026-11-06 · **Supersedes:** *Boojy Suite (Vision Document)* and *Boojy Suite (Early Preview)*
+*Your creative space.*
 
----
+I'm Tyr. I love making music, and I like building software. I've often found the tools I
+wanted to use expensive or restrictive. I started Boojy so I could build apps I'd enjoy
+using and share them with anyone who wanted them.
 
-## 0. Where things stand (2026-10)
+I want someone to be able to download Boojy Audio to make their first song because it's
+free, then choose it years later to record an album because it's their favourite DAW.
 
-- **Release order: Notes → Audio → Design → Video.** Notes and Audio are in early access and are
-  the focus. **Boojy Design is on hold** until both are in Beta: its repo is private and it isn't
-  online.
-- **The apps stay free forever**, including commercial use, and local use never needs an account.
-- **Boojy Notes syncs through Dropbox first** (desktop and an Android app); **Boojy Cloud is
-  planned, not a current product**, weighed once Dropbox's limits are known (§7).
+## What matters to me
 
-How the vision got here (the 2026-06, 2026-08 and 2026-09 refreshes) is in git history
-(`git log -p VISION.md`); the decisions themselves are in the sections below.
+**Free to create.** Every Boojy app and every creative feature is free forever, including
+for commercial use. No trials, subscriptions to unlock features or paid editions. You can
+work offline without an account.
 
----
+**Easy to start, room to grow.** Recording a first take should take very little explanation.
+When you want to edit a single note, automate an effect or route several tracks through a
+bus, the controls should be there. Making that depth approachable is part of the design work.
 
-## 1. Why Boojy exists
+**Your work belongs to you.** You choose where your files live. I favour ordinary files,
+open and documented formats, and ways to take your work into other apps. No ads, no selling
+your data and no telemetry by default.
 
-Creative software has become expensive, closed, and extractive — Adobe Creative Cloud at ~£66/month, paywalled "pro" tiers, proprietary file formats, and telemetry that monetises your work. For students, hobbyists, and independent creators that's prohibitive.
+**Boojy works without Boojy.** If I stopped developing an app and every server went offline,
+you should still be able to use it and open your work. That's why open source matters to me.
+I publish the apps under GPLv3 so others can study, change and maintain them.
 
-**Boojy Suite** is a creative ecosystem whose apps are free forever (no subscriptions, paywalls, or trials for any app or editing feature), open-source (GPLv3, developed in public repos), privacy-first (no telemetry or ads by default), cross-platform, and ethical — revenue is reinvested into development rather than extracted from users.
+The question I want to keep asking is could you come back to this in 25 years? For a
+note, you should be able to read the file in a text editor. For a song, I'd want you to
+find the recordings and samples, understand the project and hear what you made even if a
+plugin has disappeared. That last one is a design goal I want to work towards.
 
----
+## Human creativity
 
-## 2. Core principles
+One of the joys of making music is trying a few chords, playing something by accident
+and ending up with a song you couldn't have imagined at the start. I want more people
+to experience that for themselves.
 
-Principles 1–6 come from the original vision; 7 was added in 2026-08:
+I use AI tools, including language models, to help me design interfaces, think through
+how the software should work and write code. I draw a distinction between getting help
+building the instrument and asking it to write the music.
 
-1. **Free to create** — every app free forever, including commercial use; no feature gating.
-2. **Open source, GPLv3** — the app repos are public on GitHub (`boojyorg`) and developed in the open; v1.0 marks feature-complete and stable, not the moment the source opens. **Apps: GPLv3** (copyleft, Blender-style). **Boojy Cloud stays private** (AGPLv3 if ever opened). *(Originally "open-source after v1.0"; the repos went public during development in mid-2026.)* **Exception:** an app on hold may go private until it resumes — Boojy Design, since 2026-10.
-3. **Privacy-first** — no telemetry by default, no ads, no data selling.
-4. **Human + AI development** — built by Tyr Bujac with AI tooling assisting; all creative and architectural decisions are human-made.
-5. **Accessibility** — lightweight apps, intuitive UI (GarageBand/iMovie-level approachability), free for education, offline-capable.
-6. **Community-driven** — feedback shapes priorities.
-7. **No generative AI** — Boojy apps ship nothing that writes, draws, or composes for you; what you make in a Boojy app is made by you. Assistive, non-generative processing (e.g. noise removal) is judged case-by-case. Distinct from principle 4: AI assists the suite's *development*, never the user's creative work.
+- I won't build generative features that write, draw or compose for you, or support
+  integrations designed to have an AI agent do that work. I'll judge assistive tools
+  such as noise reduction on how much control they give the person creating.
+- I want the music, artwork, illustrations and demonstrations I use to present Boojy to
+  be made by people. That goes for the website and promotional material too.
+- I especially care about how Boojy Audio is presented. I ask people to avoid using it
+  to promote AI-generated music. I won't feature those workflows on Boojy's own channels
+  or endorse third-party tools that offer them.
+- With Boojy Notes, the Markdown files are yours. What other tools you use with them is
+  up to you.
 
----
+These are my choices as the developer and a request to people sharing their work. They
+place no extra conditions on the GPL. I'll keep guidance on using the Boojy name and
+logo separate from the software licence (see the [brand notes](docs/BRAND.md)). Third-party projects should be clear about who
+made them and avoid implying my endorsement.
 
-## 3. Product suite — actual lineup & status
+## What I'm building
 
-Ordered by release order: **Notes → Audio → Design → Video.**
+### Boojy Audio
 
-| App              | What it is                                                                                                      | For people who don't need…            | Status (2026-10-01)                                                          | Tech                               |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------- |
-| **Boojy Notes**  | Markdown note-taking: your files on disk, wikilinks, fast desktop app                                           | Notion, Obsidian                      | **Beta — v0.24.0, desktop-first.** Phone sync (Dropbox, Android) in testing.   | React + Vite + Electron            |
-| **Boojy Audio**  | Cross-platform DAW: multi-track audio/MIDI, mixing, automation, VST3, export                                    | GarageBand, Logic, Audition           | **Early access — v0.6.0, in active development.** Slowed from mid-September; resumed 2026-09-29 to finish v0.7.0, reliability first. | Flutter (UI) + Rust engine via FFI |
-| **Boojy Design** | Web image editor (raster + the former Draw feature set): paint, shapes, text, layers, transform, `.design` save | Photoshop, Procreate, Canva           | **On hold — v0.4.0 working preview.** Until Notes and Audio are in Beta; repo private, not online. | Web (TS), Konva canvas             |
-| **Boojy Video**  | Video editing with integrated motion graphics                                                                   | iMovie, Premiere, Resolve             | **Backlog — not started.** Last in the release order.                        | TBD                                |
+Boojy Audio is my biggest long-term ambition. I want to build a digital audio workstation
+that can compete with Ableton Live and Logic Pro on the quality of the experience, from
+recording an idea to finishing a release.
 
-### Folded-in / future features (not standalone apps)
+That means reliable recording and playback, precise audio and MIDI editing, arranging,
+automation, mixing and export, good instruments and effects, and strong third-party plugin
+support. A big part of the appeal for me is how it feels to use those things together.
+When I have an idea, how quickly can I hear it? Can I trust the project to sound the same
+when I open it tomorrow?
 
-- **Drawing/illustration** → lives inside **Boojy Design** (the former "Boojy Draw").
-- **Animation** → planned **future feature of Boojy Design**, not a separate "Boojy Animate" app.
-- **Music notation / scoring ("Score")** → **possible future feature of Boojy Audio, or a standalone app — post-v1.0 Audio only.** Not in active development.
-- **Cloud sync ("Boojy Cloud")** → **planned, not a current product.** Work starts after the Notes Beta, Notes first; the principles are in §7. (The 2026 Supabase + R2 service was wound down; the private repo stays.)
+I'm aiming for macOS, Windows, Linux and iPad, starting on desktop. I'd also like to
+explore phones and the web where they make sense for making music.
 
----
+### Boojy Notes
 
-## 4. Coverage — the tools you might not need
+Boojy Notes is my everyday writing app. I want to be able to open it,
+write without fuss, find something I wrote months ago and pick up where I left off on
+another device. Underneath the editor it's a folder of Markdown files I can keep,
+read and edit elsewhere.
 
-Boojy apps aren't drop-in replacements for professional suites — they're for people whose needs those suites exceed. If you make things for the joy of it, you may not need:
+I'm aiming for macOS, Windows, Linux, Android, iOS and the web. A useful test is whether
+my mum can rely on her notes on her laptop and phone without needing my help.
 
-| If you were reaching for…     | Try                                      | Status                          |
-| ----------------------------- | ---------------------------------------- | ------------------------------- |
-| Notion / Obsidian             | Boojy Notes                              | Beta (v0.24.0)                   |
-| GarageBand / Logic / Audition | Boojy Audio                              | Early access (v0.6.0), in development |
-| Photoshop / Procreate / Canva | Boojy Design                             | On hold (v0.4.0)                |
-| iMovie / Premiere             | Boojy Video                              | Backlog                         |
-| Animate / Toon Boom           | *Design (future animation feature)*      | Not started                     |
-| MuseScore / Sibelius          | Boojy Audio (Score), possibly standalone | Not started                     |
+### Experiments
 
+Boojy Design is where I can experiment with drawing and image editing when I feel like
+it. There's no release commitment. I've put Boojy Video aside indefinitely.
 
----
+## How I decide what to work on
 
-## 5. Roadmap (reframed to reality)
+I build software I want to use myself. My preferences show up in how it looks, what it
+does and what I leave out. I welcome feedback, especially when someone shows me where
+they got stuck. I make the final calls.
 
-Rather than fixed month numbers, priorities follow the release order: **Notes → Audio → Design → Video.**
+While the apps are young, I like being able to spend a month on music, switch to writing
+or follow an idea for a weekend. There's no fixed release order. I take extra care with
+bugs that put people's work at risk, whichever app has my attention.
 
-**Now**
+The most useful test for Audio is to make a whole track with it. Each time I reach for
+another DAW, I want to understand why. For Notes, it's writing every day, going offline
+and moving between devices with real notes I care about.
 
-- **Boojy Notes** — Beta since v0.15.0, now v0.24.0; Dropbox sync on desktop and an Android app work in testing.
-- **Boojy Audio** — back in development (2026-09-29): finish v0.7.0, engine reliability first (the 2026-09-13 review in its `docs/reviews/`).
-- **Suite continuity groundwork** — design language + tokens in `docs/BRAND.md`, Lucide everywhere, shared UI components across the React apps (Notes / boojy.org; Design when it resumes).
+## Ideas I'd like to try
 
-**Next**
+### Sync and Boojy Cloud
 
-- **Boojy Design** — resumes once Notes and Audio are both in Beta: stabilise, then scope the **animation feature**.
+I'd prefer an easy, free way to sync using storage people already have. Dropbox is the
+first route for Boojy Notes. I'll consider experimenting with Boojy Cloud if there's a
+problem I can't solve well with existing services.
 
-**Later / post-v1.0**
+If I run a sync service, I'd want end-to-end encryption from the start. You choose what
+syncs, you keep local copies and you can still use your own storage. If the service goes
+away, syncing stops and your files stay with you.
 
-- **Boojy Video** moves out of backlog (last in the release order).
-- **Animation** in Boojy Design.
-- **Score** decision: feature of Boojy Audio vs. standalone app — evaluated only after Boojy Audio reaches v1.0.
-- **Boojy Cloud** — after Notes' Dropbox sync: Notes first, then other apps join (§7).
+### From a private mix to a public release
 
----
+The first question is simple. Can I export a mix and listen to it on my phone straight
+away? At the moment I move between Ableton, VLC, cloud storage or WhatsApp, then tag the
+finished file separately.
 
-## 6. Platform strategy
+**Mixes** could start with a private listening copy from Boojy Audio or an export folder
+from any DAW. I'd keep the master locally, compare versions at the same point and loudness
+in a phone browser, and bring timestamped notes back to the project. That would be useful
+even if I never shared a track with anyone.
 
-**macOS-first.** macOS is the primary development and testing device, so it's the lead platform for every app — features land and stabilise on macOS first. Other platforms follow once a feature is solid on macOS.
+Later I could invite a collaborator or send a revocable link to one version or the latest
+mix I'd explicitly shared. New drafts would stay private. A vocalist could record into a
+portable project, or I could send aligned stems to someone using another DAW.
 
-- **Boojy Audio** — macOS lead (Flutter cross-platform, so Windows follows); mobile/iPad later.
-- **Boojy Design** — web-first (browser), which is inherently cross-platform; tested on macOS.
-- **Boojy Notes** — desktop-first (Electron), developed on macOS; an Android app on the same editor syncs through Dropbox, in testing; a web app after.
+**Boojy Music** could give independent musicians a simple public page for finished
+releases. Enter artwork, credits and track details once, then share one link where people
+can listen, download, buy or gift a release. I'd favour personal playlists, clickable
+credits and a chronological feed of artists you follow over popularity counts.
 
-Windows, Linux, and tablet/mobile builds remain a "between v0.5 and v1.0" goal per app, but always after the macOS build is working.
+Artists would keep their rights and decide what to share, from a DRM-free download to
+sheet music, MIDI, stems or an editable project with clear remix permissions. I'd like to
+explore direct payments with no Boojy commission if sustainable. Hosting costs, payment
+fees and the responsibilities of running a public service are open questions.
 
----
+These are ideas to explore. I can get a lot of value out of listening to a mix on my
+phone without ever running a music platform.
 
-## 7. Business model
+## Where I'd love this to go
 
-**Low priority — Boojy is primarily a personal-use project.** There's no revenue ambition driving the roadmap; the apps are built for personal use and shared freely. A business model exists only to cover costs if/when others use the apps, not as a goal in itself.
+I want world-class creative software to be freely available to anyone, anywhere. My ideal
+long-term home for Boojy would be an independent nonprofit foundation, inspired by Blender.
+I'd love it if voluntary support could eventually pay for development, perhaps even a
+salary for me or other contributors.
 
-**The apps are free forever.** Every Boojy app and every editing feature is free, including commercial use — no subscriptions, paywalls, trials, or feature gating. Local use never requires an account. Every app keeps your work as ordinary files in a folder you choose, so nothing depends on a Boojy service. If support for the project itself is ever needed, it stays **optional and ethical** — donations.
+For now, Boojy is a personal project. I'm happy to build it alongside a software
+engineering career. If optional hosted services ever cost money, paying for them would
+cover the service. Making things with the apps will always be free.
 
-**Hosted storage is the one thing that could ever cost money**, and for now it doesn't: Boojy Cloud
-starts free, with no paid tier.
+If someone who couldn't afford the tools they wanted gets to make a record they're proud
+of with something I built, that would mean a lot to me.
 
-### Cloud principles (decided 2026-10-02)
-
-Boojy Cloud is planned, not built. These are the rules it's built to:
-
-- **Boojy works without Boojy.** Every app keeps working, and your files stay usable, with every
-  Boojy server switched off. Formats stay open and documented. Boojy should still be useful in 30
-  years, even with nobody maintaining it.
-- **Local-first; the cloud is a mirror.** The files on your devices are the real copy. If Boojy
-  Cloud ever stops, syncing stops but nobody loses a note: every device already has them all.
-- **End-to-end encrypted from day one.** Files and file names are encrypted on your device; Boojy
-  can't read them, so there's nothing to hand over. What the server can still see (sizes, times)
-  is stated plainly.
-- **Free, with a cap that never shrinks.** It starts at **500 MB** (tens of thousands of notes).
-  It can grow, never shrink. At the cap, sync pauses for new files; nothing is deleted.
-- **No subscription for now.** A paid storage tier is only reconsidered after the Notes Beta, once
-  sync works well and real users hit the cap. If it ever exists, it covers hosting only and comes
-  with a public running-costs page.
-- **You choose what syncs, from the first version.** Pick which folders sync (say, skip an
-  archive of old lecture slides); the rest stays on that device only. Notes are tiny; slides,
-  PDFs and textbooks are what fill the cap.
-- **Your own storage is always an option.** A folder synced by iCloud, Syncthing or similar keeps
-  working, on desktop and in the mobile apps' "choose a folder" setting. Dropbox comes first and
-  is connected directly on the phone (its app folder only); there notes stay readable Markdown,
-  and the app says plainly that Dropbox can read them.
-- **Never take over the computer.** Boojy never moves files, changes system settings, or syncs a
-  folder you didn't choose. Desktop defaults to local files; only the web app defaults to the
-  cloud.
-- **A couple of clicks.** Sign in with email and password (no Google or Apple sign-in), save a
-  recovery key once, done. Each other device: sign in and your notes appear.
-- **Trust you can check.** A public security write-up, a status page and a costs page; an
-  independent review before the public launch. Opening the server code so anyone can run their
-  own is the leaning, not yet decided (§8).
-
-**Order** (revised 2026-10-15): Notes Beta → Dropbox sync on desktop and an Android app → a web app
-(which could use Dropbox directly) → Cloud alpha (Tyr only) → invited beta → iPad app → public. Cloud
-is weighed once Dropbox's limits are known; its place against the web app is a product choice. Ideas held for later: expiring end-to-end-encrypted share links for
-"send me the project" (with Audio), and Finder integration once Video makes on-demand files matter.
-
-*(Replaces the 2026-09-07 position, which allowed paid hosted storage from the start; that in turn
-replaced the 2026-06-09 and 2026-08-24 decisions. The earlier Supabase + R2 service was wound down
-in August 2026 and its private repo is dormant.)*
-
----
-
-## 8. Licensing
-
-- **Apps: GPLv3** (decided). Copyleft, Blender-style — forks must stay open. The apps (Audio, Notes, Design, Web) carry a `LICENSE` of GPLv3; already-published commits stay under whatever they shipped (relicensing is forward-only). MIT was considered and rejected — copyleft keeps the suite and its forks open.
-- **Boojy Cloud:** **private** for now. Opening the new sync server (so anyone can self-host it) is the leaning (§7); if opened, **AGPLv3** is the fit, not GPL — see reasoning below.
-- **Trademarks:** "Boojy" name and logo protected; forks allowed under different names.
-- **Contributions: closed** (updated 2026-09-07; originally "closed during Early Access",
-2026-06-11). Boojy is a personal project and doesn't accept external code contributions or pull
-requests. That may change later; there's no date. Every public repo carries the same
-`CONTRIBUTING.md`. Feedback and bug reports are welcome by email (tyr@boojy.org). If
-contributions ever open, review contribution licensing first (for example whether a DCO or a
-CLA is appropriate for GPLv3 code) before accepting the first external change.
-
-> **Note on Cloud:** the apps' GPLv3 license is independent of the server's. Apps talk to Cloud over a network API, and network use isn't "distribution," so a GPLv3 app does **not** force the server open. You can freely mix GPLv3 apps with a closed or AGPL backend.
-
----
-
-## 9. Brand
-
-Authoritative brand facts (colors, logo conventions, name & handles: boojy.org, @boojy on YouTube, @boojyorg elsewhere, GitHub `boojyorg`) live in `**[docs/BRAND.md](docs/BRAND.md)`**; early ideation is archived locally in `archive/brand/`.
-
----
-
-> **Built by creators, for creators. — Tyr Bujac, Boojy Development**
->
-> *This is the current source-of-truth vision. The original two suite docs are retained for history with superseded banners.*
-
+— Tyr

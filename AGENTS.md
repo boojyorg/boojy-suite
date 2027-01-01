@@ -3,7 +3,9 @@
 Process and conventions shared by **all** Boojy repos. Applies to every repo under
 `~/Documents/Projects/boojy/` — read this alongside the repo's own `AGENTS.md`.
 
-- **Strategy / "why"** (product lineup, roadmap, principles, licensing) → `VISION.md`, not here.
+- **Strategy / "why"** (product priorities, principles, licensing) → `VISION.md`.
+  Keep release versions and dates in `README.md`. Write in Tyr’s voice or use plain factual
+  language. Audio and Notes have no fixed release order.
 - **App-specific architecture, stack, gates, gotchas** → that repo's own `AGENTS.md` +
   `.claude/rules/`.
 - **This file** = the conventions that were being re-stated in every repo. One home each.
